@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operación "Aula Segura"</title>
+  <!-- Decide si mostrar la simulación (broma) o ir directo al juego. -->
+  <script>
+    (function () {
+      const KEY = 'AULA_SEGURA_PRANK_DONE';
+      try {
+        const done = window.localStorage.getItem(KEY) === '1';
+         window.location.replace('./game.html');
+      } catch (e) {
+        window.location.replace('./game.html');
+      }
+    })();
+  </script>
+</head>
+<body></body>
+</html>

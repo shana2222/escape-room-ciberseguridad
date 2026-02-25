@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulación de Seguridad - Prólogo</title>
+    <style>
+        /* --- ESTILO DE LA BROMA --- */
+        :root {
+            --bg-color: #0f0f1b;
+            --text-color: #e0e0e0;
+            --accent-warning: #ffeb3b; 
+            --danger-red: #f44336;     
+            --success-green: #4ade80;
+            --input-bg: #1e293b;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #1a1a2e;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .broma-container {
+            background-color: var(--bg-color);
+            border: 3px solid var(--danger-red);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 0 30px rgba(244, 67, 54, 0.4);
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h2 {
+            color: var(--danger-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .instruccion {
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        /* Control de imágenes para que no se vean gigantes */
+        .img-pixar-mini {
+            width: 120px;
+            height: auto;
+            margin: 0 auto 20px;
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+        }
+
+        /* Estilo de Formulario */
+        .form-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+            color: var(--success-green);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            background: var(--input-bg);
+            border: 1px solid #475569;
+            color: var(--success-green);
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .btn-broma {
+            background: #3b82f6;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn-broma:hover {
+            background: #2563eb;
+        }
+
+        /* Pantalla de Resultado (Oculta al inicio) */
+        #hack-result {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .alert-box {
+            background: rgba(244, 67, 54, 0.15);
+            border: 1px solid var(--danger-red);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="broma-container">
+        <div id="phishing-form">
+            <h2>🔐 Acceso Institucional</h2>
+            <p class="instruccion">Por motivos de seguridad, verifique su identidad para acceder al panel.</p>
+
+            <form id="fake-login">
+                <div class="form-group">
+                    <label for="user">Usuario de CREA </label>
+                    <input type="text" id="user" placeholder="nombre@instituto.edu" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="pass">Contraseña</label>
+                    <input type="password" id="pass" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-broma">Iniciar Sesión</button>
+            </form>
+        </div>
+
+        <div id="hack-result">
+            <h2 style="color: var(--accent-warning);">⚠️ ¡ALERTA DE SEGURIDAD!</h2>
+
+            <img src="phish.png" alt="Phishing Alert" class="img-pixar-mini" onerror="this.style.display='none'">
+
+            <div class="alert-box">
+                <p><strong>Esto fue una simulación de Phishing.</strong></p>
+                <p>Acabas de introducir tus datos en una página sin verificar la URL ni la procedencia.</p>
+            </div>
+
+            <p style="font-size: 0.85rem; line-height: 1.5;">
+                En el mundo real, un atacante ya tendría tu contraseña en su poder. 
+                Nunca proporciones información sensible en enlaces que no son de confianza.
+            </p>
+
+            <button id="btn-final" class="btn-broma" style="background: var(--success-green); color: #000;">
+                ENTRAR AL ESCAPE ROOM
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const KEY = 'AULA_SEGURA_PRANK_DONE';
+
+            const form = document.getElementById('fake-login');
+            const loginSection = document.getElementById('phishing-form');
+            const resultSection = document.getElementById('hack-result');
+            const finalBtn = document.getElementById('btn-final');
+
+            // Si ya completó la simulación, no se repite
+            try {
+                if (localStorage.getItem(KEY) === '1') {
+                    window.location.href = './game.html';
+                    return;
+                }
+            } catch (e) {
+                // Si el entorno bloquea localStorage, seguirá viéndose la simulación.
+            }
+
+            // Al enviar el formulario falso
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Efecto de carga simple
+                const btn = form.querySelector('button');
+                btn.innerText = "Verificando...";
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    loginSection.style.display = 'none';
+                    resultSection.style.display = 'flex';
+                }, 1000);
+            });
+
+            // Botón para ir al juego real
+            finalBtn.addEventListener('click', () => {
+                try { localStorage.setItem(KEY, '1'); } catch(e) {}
+                window.location.href = './game.html';
+            });
+        });
+    </script>
+
+</body>
+</html>

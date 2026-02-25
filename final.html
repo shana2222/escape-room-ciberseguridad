@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operación “Aula Segura” — Veredicto</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body data-page="final">
+  <main class="container final-shell">
+    <header class="final-header clean">
+      <div class="final-topbar">
+        <button id="go-back-map" class="btn secondary" type="button">← Volver al mapa</button>
+        <div class="final-stats">
+          <span id="final-status" class="muted">Misiones: —</span>
+          <span id="rango-usuario" class="pill">Rango: —</span>
+        </div>
+      </div>
+      <h1 class="final-title">Veredicto final</h1>
+      <p class="muted">Elegí a tu sospechoso.</p>
+    </header>
+
+    <!-- Si falta completar misiones, el JS redirige a game.html -->
+    
+
+    <section id="final-unlocked" class="final-card clean hidden">
+      <div class="choice-strip">
+        <div class="muted">Selección actual</div>
+        <div class="choice-pill"><span id="selected-suspect-label">—</span></div>
+      </div>
+
+      <div id="suspect-cards" class="suspect-grid" aria-label="Sospechosos"></div>
+
+      <p id="final-hint" class="muted">Podés cambiar tu elección cuantas veces quieras antes de declarar el veredicto.</p>
+
+      <button id="btn-confirm-verdict" class="btn success" type="button" disabled>Declarar veredicto</button>
+
+      <section id="verdict-area" class="final-card clean hidden" style="margin-top:16px;">
+        <h2 id="verdict-title" class="clean-title">Veredicto</h2>
+        <div id="verdict-body"></div>
+      </section>
+
+      <section id="final-videos" class="final-card clean hidden" style="margin-top:16px;">
+        <h2 class="clean-title">Caso Cerrado </h2>
+
+        <div class="video-stack">
+          <div class="video-card">
+            <div class="muted" style="margin-bottom:8px;">Coartada / inocencia</div>
+            <div class="yt-frame">
+              <iframe id="innocence-youtube-iframe"
+                src=""
+                title="Video de inocencia"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="muted" style="margin-bottom:8px;">Video final (Vega)</div>
+            <div class="yt-frame">
+              <iframe id="vega-final-youtube-iframe"
+                src=""
+                title="Video final"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="medal-section" class="final-card clean hidden" style="margin-top:16px;">
+        <h2 class="clean-title">Tu medalla</h2>
+
+        <div class="medal-controls">
+          <label for="player-name" class="muted">Nombre</label>
+          <input id="player-name" class="input" type="text" placeholder="Escribí tu nombre" />
+          <button id="btn-generate-medal" class="btn success" type="button">Generar medalla</button>
+        </div>
+
+        <p id="medal-msg" class="muted" style="margin-top:10px;"></p>
+
+        <div class="medal-preview-wrap">
+          <img id="medal-preview" class="hidden medal-preview" alt="Medalla generada" />
+          <canvas id="medal-canvas" class="hidden"></canvas>
+        </div>
+
+        <div class="medal-actions">
+          <a id="tips-video-link" class="btn secondary" target="_blank" rel="noopener"
+   href="https://www.youtube.com/watch?v=S2MBaHjKWC4">
+  Ver video de consejos
+</a>
+
+         
+          <button id="btn-restart-training" class="btn secondary" type="button">Volver a jugar</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
